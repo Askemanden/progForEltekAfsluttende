@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.16)  7 DEC 2026 14:25
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.16)  7 DEC 2026 14:28
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -593,8 +593,8 @@ Package rerunfilecheck Info: File `log.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 16458 strings out of 467310
- 270013 string characters out of 5402813
+ 16459 strings out of 467310
+ 270024 string characters out of 5402813
  1010796 words of memory out of 5000000
  45113 multiletter control sequences out of 15000+600000
  635393 words of font info for 52 fonts, out of 8000000 for 9000
@@ -609,9 +609,9 @@ pen/ec/dpi600\ecrm1200.pk> <C:\Users\askev\AppData\Local\MiKTeX\fonts/pk/ljfour
 onts/type1/public/inconsolata/Inconsolata-zi4b.pfb><C:/Users/askev/AppData/Loca
 l/Programs/MiKTeX/fonts/type1/public/inconsolata/Inconsolata-zi4r.pfb>
 Output written on C:\Users\askev\APersonal\SKOLE\ProgForEltek\l13-14\build\log.
-pdf (9 pages, 190607 bytes).
+pdf (9 pages, 191572 bytes).
 PDF statistics:
- 931 PDF objects out of 1000 (max. 8388607)
- 597 named destinations out of 1000 (max. 500000)
+ 934 PDF objects out of 1000 (max. 8388607)
+ 598 named destinations out of 1000 (max. 500000)
  1 words of extra memory for PDF output out of 10000 (max. 10000000)
 
