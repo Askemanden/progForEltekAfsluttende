@@ -58,7 +58,7 @@ Aske Vandsø Aremark\\
 	\section*{Fetcher}
 	Fetcheren virker umiddelbart mest overskuelig at lave, så den starter jeg med.	
 	
-	Efter en kort google søgning viser det sig at det at ekstrahere href's fra html med beautiful soup er en meget normal opgave og var enormt let at implementeret som en enkel funktion. Koden fra første udkast ses nedenfor med en tilknytted test der producere det forventede output ved anvendelse af getSiteConnections på wikipedia siden for filosofi.
+	Efter en kort google søgning viser det sig at det at ekstrahere href's fra html med beautiful soup er en meget normal opgave og var enormt let at implementeret som en enkel funktion. Koden fra første udkast ses nedenfor.
 	
 	\begin{lstlisting}[language=Python]
 import requests
@@ -85,11 +85,6 @@ def getSiteConnections(url: str):
 
     return links
 
-
-if __name__ == "__main__":
-    connections = getSiteConnections("https://en.wikipedia.org/wiki/Philosophy")
-    for url in connections:
-        print(url)
 	\end{lstlisting}
 	
 	Alt dette er det valgt at lave i en fil for sig kaldt "fetcher.py", da dette tillader inkapsulering på niveau af det med klasser (da moduler i python jo teknisk set er en form for klasser), uden at behøve alt den ekstra syntaks for at lave en klasse til at gøre dette indeni et modul for sig.
@@ -98,7 +93,7 @@ if __name__ == "__main__":
 	Da vi nu har en fetcher kan grafen implementeres med de data fetcher'en giver. Der er umiddelbart to åbenlyse måder at implementere en sådan graf, en adjacency matrix eller en adjacency list. En hurtig google søgning bekræfter en intuition om at en adjacency list er billigere at tilføje nye elementer til end adjacency matrix (\href{https://www.geeksforgeeks.org/python/introduction-to-graphs-in-python/}{geeks for geeks introduction to graphs in python}), og da applicationen kommer til at finde mange nye url adresser for hver iteration virker en adjacency list derfor som den bedste løsning. Adjacency listen implementeres som et dictionary med url adresser som elementer, da dette gør det lettere at overskue uden nogen reel pris (operationer i et dictionary med integers er samme pris som med strings).
 	
 	
-	Implementeringen af Graph klassen har 3 metoder, read, der læser indholdet af et index (naboerne til en node), expand, der kalder fetcher.getSiteConnections på en node, og readAndExpand der forsøger at læse en node, men hvis den er tom expander og derefter læser. Expand har et ekstra argument, allow\_isolated\_nodes der per default er False, der diktere om den tillader brugeren at expande fra en node der ikke har nogle indgående forbindelser. Expand tilføjer alle fundne forbindelser som keys med tomme lister som values til adjacency dictionary for at holde styr på hvad der har indgående connections (hvis noget ikke er i adjacency dictionary har det ingen indgående connections). Det første udkast med en test ses nedenfor
+	Implementeringen af Graph klassen har 3 metoder, read, der læser indholdet af et index (naboerne til en node), expand, der kalder fetcher.getSiteConnections på en node, og readAndExpand der forsøger at læse en node, men hvis den er tom expander og derefter læser. Expand har et ekstra argument, allow\_isolated\_nodes der per default er False, der diktere om den tillader brugeren at expande fra en node der ikke har nogle indgående forbindelser. Expand tilføjer alle fundne forbindelser som keys med tomme lister som values til adjacency dictionary for at holde styr på hvad der har indgående connections (hvis noget ikke er i adjacency dictionary har det ingen indgående connections). Det første udkast ses nedenfor
 	
 
 \begin{lstlisting}[language = Python]
@@ -169,57 +164,6 @@ class Graph:
 
 
 
-
-if __name__ == "__main__":
-    graph = Graph("https://en.wikipedia.org/wiki/Philosophy")
-
-    def showGraph(max_connections=5):
-        print("\nCurrent graph:")
-
-        for node, connections in graph.adjacency_dictionary.items():
-            if connections:
-                print(f"\n{node} ({len(connections)} connections):")
-
-                for connection in connections[:max_connections]:
-                    print(f"  -> {connection}")
-
-                if len(connections) > max_connections:
-                    print(f"  ... and {len(connections) - max_connections} more")
-
-        print(f"\nTotal nodes: {len(graph.adjacency_dictionary)}")
-        print(f"Total edges: {sum(len(v) for v in graph.adjacency_dictionary.values())}")
-
-    print("\n1. Initialize graph with Philosophy")
-    showGraph()
-
-    print("\n2. Read connections of Philosophy")
-    showGraph()
-
-    print("\n3. Read a nonexistent node")
-    print(graph.readKey("https://example.com"))
-    showGraph()
-
-    print("\n4. Expand an existing isolated node (Science)")
-    graph.expand("https://en.wikipedia.org/wiki/Science")
-    showGraph()
-
-    print("\n5. Attempt to expand a nonexistent node")
-    graph.expand("https://example.com")
-    showGraph()
-
-    print("\n6. Expand a nonexistent node with allow_isolated_nodes=True")
-    graph.expand("https://example.com", allow_isolated_nodes=True)
-    showGraph()
-
-    print("\n7. Read and expand an isolated node")
-    print("Returned:", graph.readAndExpand("https://www.geeksforgeeks.org/python/beautifulsoup-scraping-link-from-html/"))
-    showGraph()
-
-    print("\n8. Read and expand a nonexistent node")
-    print("Returned:", graph.readAndExpand("https://example.org"))
-    showGraph()
-
-
 \end{lstlisting}
 
 	\subsection*{Relaterede ændringer}
@@ -256,17 +200,6 @@ def getSiteConnections(url: str) -> list[str | int]:
 
     return links
 
-
-if __name__ == "__main__":
-    connections = getSiteConnections("https://en.wikipedia.org/wiki/Philosophy")
-
-    for url in connections:
-        print(url)
-
-    connections = getSiteConnections("https://en.wikipedia.org/wiki/total_mega_fake_side_der_ikke_eksisterer")
-
-    for url in connections:
-        print(url)
 \end{lstlisting}
 	
 	\section*{Visualizer}
@@ -281,7 +214,7 @@ if __name__ == "__main__":
 	
 	Anden iteration var meget mere succesfuld. Her, istedet for en real time simulation, beregner Layout blot positioner når nye noder skabes, og aldrig igen, baseret på deres afstand til andre noder og deres parent node.
 	
-	Layout klassens anden, mere successfulde, iteration ses nedenfor. Tests er ikke inkluderet da disse essentielt er det samme som visualizer klassen
+	Layout klassens anden, mere successfulde, iteration ses nedenfor.
 	
 \begin{lstlisting}[language = Python]
 
@@ -431,266 +364,6 @@ if __name__ == "__main__":
 \end{lstlisting}
 
 \section*{Github}
-Jeg valgte at lægge min kode op på github hvis nogen skulle have lyst til at læse den: \href{https://github.com/Askemanden/progForEltekAfsluttende}{github}. Kildekoden til dette dokument findes også på githubben
-	
-\section*{Visualizer kode}
-Her er visualizer koden nævnt tidligere.
-\begin{lstlisting}[language=Python]
+Originalt forsøgte jeg at have koden med i dette dokument, men det blev for stort, derfor valgte jeg at lægge min kode op på github, hvis nogen skulle have lyst til at læse den: \href{https://github.com/Askemanden/progForEltekAfsluttende}{github}. Kildekoden til dette dokument findes også på githubben
 
-import matplotlib.pyplot as plt
-import networkx as nx
-from layout import Layout
-import numpy as np
-
-from urllib.parse import urlparse
-
-
-class Visualizer:
-    def __init__(self, initial_node : str) -> None:
-        self.layout = Layout(initial_node)
-        self.max_connections: int = 6
-        self.selected_node: str | None = None
-        self.pan_start = None
-
-        self.fig, self.ax = plt.subplots(figsize=(14, 9))
-
-        self.fig.canvas.mpl_connect(
-            "button_press_event",
-            self.on_click
-        )
-
-        self.fig.canvas.mpl_connect("scroll_event", self.on_scroll)
-
-        self.draw(True)
-
-    def node_name_truncated(self, url: str, max_length: int = 24) -> str:
-        parsed = urlparse(url)
-
-        name = parsed.netloc.removeprefix("www.") + parsed.path.rstrip("/")
-
-        if len(name) <= max_length:
-            return name
-
-        # Preserve the beginning and end.
-        available = max_length - 3
-        prefix_length = available // 3
-        suffix_length = available - prefix_length
-
-        return (
-            name[:prefix_length]
-            + "..."
-            + name[-suffix_length:]
-        )
-
-    def node_name(self, url: str) -> str:
-        parsed = urlparse(url)
-
-        name = parsed.netloc.removeprefix("www.") + parsed.path.rstrip("/")
-
-        return name
-
-
-
-    def draw(self, first_draw = False) -> None:
-        xlim = self.ax.get_xlim()
-        ylim = self.ax.get_ylim()
-
-        self.ax.clear()
-
-        graph = nx.DiGraph()
-
-        for source, targets in self.layout.graph.adjacency_dictionary.items():
-            graph.add_node(source)
-
-            for target in targets:
-                graph.add_edge(source, target)
-
-        edges = list(graph.edges)
-
-        edge_colors = [
-            "red" if source == self.selected_node else "gray"
-            for source, target in edges
-        ]
-
-        nx.draw_networkx_edges(
-            graph,
-            pos=self.layout.positions,
-            ax=self.ax,
-            edgelist=edges,
-            edge_color=edge_colors,
-            arrows=True,
-            arrowsize=10,
-            width=0.7
-        )
-
-        nx.draw_networkx_nodes(
-            graph,
-            pos=self.layout.positions,
-            ax=self.ax,
-            node_size=self.layout.node_radius,
-            node_color=[
-                "orange" if node == self.selected_node else "lightblue"
-                for node in graph.nodes
-            ]
-        )
-
-        labels = {
-            node: self.node_name_truncated(node)
-            for node in graph.nodes
-        }
-
-        nx.draw_networkx_labels(
-            graph,
-            pos=self.layout.positions,
-            labels=labels,
-            ax=self.ax,
-            font_size=7
-        )
-
-        self.ax.set_title(
-            f"Nodes: {len(self.layout.positions)} | "
-            f"Edges: {graph.number_of_edges()}\n"
-            "Left click: inspect | Right click: expand"
-        )
-
-        self.draw_info()
-
-        self.ax.axis("off")
-        self.fig.tight_layout()
-        if not first_draw:
-            self.ax.set_xlim(xlim)
-            self.ax.set_ylim(ylim)
-        self.fig.canvas.draw_idle()
-
-    def draw_info(self) -> None:
-        """Display information about the selected node."""
-
-        if self.selected_node is None:
-            return
-
-        node = self.selected_node
-        connections = self.layout.graph.adjacency_dictionary.get(node, [])
-
-        visible = connections[:self.max_connections]
-
-        lines = [
-            f"Selected: {node}",
-            f"Outgoing connections ({len(connections)}):"
-        ]
-
-        lines.extend(
-            f"  {self.node_name(connection)}"
-            for connection in visible
-        )
-
-        remaining = len(connections) - len(visible)
-
-        if remaining > 0:
-            lines.append(f"  ... and {remaining} more")
-
-        self.ax.text(
-            0.02, 0.98,
-            "\n".join(lines),
-            transform=self.ax.transAxes,
-            verticalalignment="top",
-            horizontalalignment="left",
-            fontsize=8,
-            family="monospace",
-            bbox=dict(
-                boxstyle="round",
-                facecolor="white",
-                alpha=0.9
-            )
-        )
-
-    def get_clicked_node(self, event) -> str | None:
-        """Find the node closest to the mouse click."""
-
-        if event.xdata is None or event.ydata is None:
-            return None
-
-        clicked_position = np.array([event.xdata, event.ydata])
-
-        if not self.layout.positions:
-            return None
-
-        node = min(
-            self.layout.positions,
-            key=lambda n: np.linalg.norm(
-                self.layout.positions[n] - clicked_position
-            )
-        )
-
-        distance = np.linalg.norm(
-            self.layout.positions[node] - clicked_position
-        )
-
-        if distance > self.layout.node_radius * 2:
-            return None
-
-        return node
-
-    def on_click(self, event) -> None:
-        if event.inaxes != self.ax:
-            return
-
-        node = self.get_clicked_node(event)
-
-        if node is None:
-            return
-
-        if event.button == 2:
-            # MMB: inspect node.
-            self.selected_node = node
-            self.draw()
-
-        elif event.button == 3:
-            # Right click: expand node.
-            print(f"Expanding: {node}")
-
-            self.layout.readAndExpand(node)
-            self.selected_node = node
-            self.draw()
-
-    def on_scroll(self, event) -> None:
-        if event.inaxes != self.ax:
-            return
-
-        zoom_factor = 1.2
-
-        if event.button == "up":
-            scale = 1 / zoom_factor
-        else:
-            scale = zoom_factor
-
-        x = event.xdata
-        y = event.ydata
-
-        xlim = self.ax.get_xlim()
-        ylim = self.ax.get_ylim()
-
-        self.ax.set_xlim(
-            x - (x - xlim[0]) * scale,
-            x + (xlim[1] - x) * scale
-        )
-
-        self.ax.set_ylim(
-            y - (y - ylim[0]) * scale,
-            y + (ylim[1] - y) * scale
-        )
-
-        self.fig.canvas.draw_idle()
-
-
-    def run(self) -> None:
-        plt.show()
-
-
-if __name__ == "__main__":
-
-    visualizer = Visualizer("https://www.geeksforgeeks.org/python/introduction-to-graphs-in-python/")
-    visualizer.run()
-
-\end{lstlisting}
-	
 \end{document}

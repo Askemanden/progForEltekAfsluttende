@@ -112,7 +112,7 @@ class Visualizer:
         self.ax.set_title(
             f"Nodes: {len(self.layout.positions)} | "
             f"Edges: {graph.number_of_edges()}\n"
-            "Left click: inspect | Right click: expand"
+            "Middle mouse button: inspect | Right click: expand"
         )
 
         self.draw_info()
