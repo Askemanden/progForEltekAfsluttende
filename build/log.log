@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.16)  7 DEC 2026 14:30
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.16)  7 DEC 2026 14:37
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -579,7 +579,18 @@ LaTeX Font Warning: Font shape `T1/zi4/m/it' undefined
 
 LaTeX Font Info:    Font shape `T1/zi4/m/it' will be
 (Font)              scaled to size 6.0pt on input line 271.
-[4] [5] [6] [7] [8]
+[4] [5]
+<imgs/demomain.png, id=277, 832.91174pt x 542.025pt>
+File: imgs/demomain.png Graphic file (type png)
+<use imgs/demomain.png>
+Package pdftex.def Info: imgs/demomain.png  used on input line 373.
+(pdftex.def)             Requested size: 597.50787pt x 388.84341pt.
+<imgs/popup.png, id=279, 106.59825pt x 70.46326pt>
+File: imgs/popup.png Graphic file (type png)
+<use imgs/popup.png>
+Package pdftex.def Info: imgs/popup.png  used on input line 377.
+(pdftex.def)             Requested size: 106.59798pt x 70.46307pt.
+ [6 <./imgs/demomain.png>] [7 <./imgs/popup.png>]
 (C:\Users\askev\APersonal\SKOLE\ProgForEltek\l13-14\build\log.aux)
  ***********
 LaTeX2e <2026-11-01>
@@ -593,10 +604,10 @@ Package rerunfilecheck Info: File `log.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 16381 strings out of 467310
- 268841 string characters out of 5402813
+ 16050 strings out of 467310
+ 264035 string characters out of 5402813
  970686 words of memory out of 5000000
- 45112 multiletter control sequences out of 15000+600000
+ 45031 multiletter control sequences out of 15000+600000
  635393 words of font info for 52 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  74i,6n,79p,1394b,2225s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -609,9 +620,9 @@ pen/ec/dpi600\ecrm1200.pk> <C:\Users\askev\AppData\Local\MiKTeX\fonts/pk/ljfour
 onts/type1/public/inconsolata/Inconsolata-zi4b.pfb><C:/Users/askev/AppData/Loca
 l/Programs/MiKTeX/fonts/type1/public/inconsolata/Inconsolata-zi4r.pfb>
 Output written on C:\Users\askev\APersonal\SKOLE\ProgForEltek\l13-14\build\log.
-pdf (8 pages, 179748 bytes).
+pdf (7 pages, 648783 bytes).
 PDF statistics:
- 838 PDF objects out of 1000 (max. 8388607)
- 521 named destinations out of 1000 (max. 500000)
- 1 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 544 PDF objects out of 1000 (max. 8388607)
+ 271 named destinations out of 1000 (max. 500000)
+ 11 words of extra memory for PDF output out of 10000 (max. 10000000)
 

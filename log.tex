@@ -314,7 +314,7 @@ class Layout:
 	
 	Jeg valgte desuden at visualizeren også godt har lov til at have egerskab over skærmen, og så må den bare håndtere al brugerinteraktion. 
 	
-	Visualizeren indeholder altså tegnefunktionalitet, samt interaktion. Tegnefunktionalitet var ret trivielt at implementere med layout allerede løst og networkx til at tegne grafen, det var blot at kalde nogle funktioner med information fra layout klassen. Interaktion var til at starte med blot venstreclick for at inspicere en node, hvilket ville bringe et tekstfelt med dens fulde navn (url addresse, disse var trunkeret på grafen da de er meget lange) samt en liste over nogle af dens udgående forbindelser, samt højreclick for at expande en node. Dog blev jeg meget hurtigt irriteret over at matplotlib's zoom og position også var kontrolleret af leftclik, så jeg valgte at bruge middle mouse button istedet. Matplotlib nulstiller dog også position hver gang man clearer axis, derfor måtte jeg tilføje noget logik til at gemme axis position og scale hver gange jeg skulle gentegne grafen. Sidst blevet jeg meget irriteret på at zoom fungerede med en firkant man tegner med musen, og implementerede et zoom med scroll hjulet. Jeg forsøgte også at implementere bevægelse med middle mouse button, men dette viste sig at være enormt hakket, og jeg måtte lade matplotlib håndtere det på default måden. Visualizer klassen ligger og tests deraf findes til sidst i dokumentet, da den fylder for meget og bryder med læse flowet hvis den ligger her.
+	Visualizeren indeholder altså tegnefunktionalitet, samt interaktion. Tegnefunktionalitet var ret trivielt at implementere med layout allerede løst og networkx til at tegne grafen, det var blot at kalde nogle funktioner med information fra layout klassen. Interaktion var til at starte med blot venstreclick for at inspicere en node, hvilket ville bringe et tekstfelt med dens fulde navn (url addresse, disse var trunkeret på grafen da de er meget lange) samt en liste over nogle af dens udgående forbindelser, samt højreclick for at expande en node. Dog blev jeg meget hurtigt irriteret over at matplotlib's zoom og position også var kontrolleret af leftclik, så jeg valgte at bruge middle mouse button istedet. Matplotlib nulstiller dog også position hver gang man clearer axis, derfor måtte jeg tilføje noget logik til at gemme axis position og scale hver gange jeg skulle gentegne grafen. Sidst blevet jeg meget irriteret på at zoom fungerede med en firkant man tegner med musen, og implementerede et zoom med scroll hjulet. Jeg forsøgte også at implementere bevægelse med middle mouse button, men dette viste sig at være enormt hakket, og jeg måtte lade matplotlib håndtere det på default måden.
 	
 	\section*{Main}
 	Med visualizer implementeret var resten af opgaven blot at lave en main funktion og main fil. Her skal brugeren have mulighed for at vælge en start node og launche visualizeren. Her valgte jeg til start at anvende tkinter til at lave en messagebox til at spørge om start nodens url og da blot start visualizeren med det url. Dog syndtes jeg at det ville være bedre hvis man kunne lave en ny visualizer uden at skulle genstarte programmet. Jeg forsøgte derfor først at køre tkinter konsistent i parallel med matplotlib vinduet så den konstant accepterede inputs, dette virkede dog ikke da tkinter's mainloop blokerede matplotlib. Derfor valgte jeg istedet blot at launche en ny dialogbox hver gang matplotlib vinduet blev lukket. Dette virkede fint og tillod brugeren at lave flere forskellige grafer uden at genstarte programmet.
@@ -364,6 +364,18 @@ if __name__ == "__main__":
 \end{lstlisting}
 
 \section*{Github}
-Originalt forsøgte jeg at have koden med i dette dokument, men det blev for stort, derfor valgte jeg at lægge min kode op på github, hvis nogen skulle have lyst til at læse den: \href{https://github.com/Askemanden/progForEltekAfsluttende}{github}. Kildekoden til dette dokument findes også på githubben
+Originalt forsøgte jeg at have alt koden med i dette dokument, men det blev for stort, derfor valgte jeg at lægge min kode op på github, hvis nogen skulle have lyst til at læse den: \href{https://github.com/Askemanden/progForEltekAfsluttende}{github}. Kildekoden til dette dokument findes også på githubben
+
+\section*{Demo - Billeder}
+Her ses nogle billeder fra det endelige program
+
+\begin{center}
+  \makebox[\textwidth]{\includegraphics[width=\paperwidth]{imgs/demomain.png}}
+\end{center}
+
+\begin{center}
+  \makebox[\textwidth]{\includegraphics{imgs/popup.png}}
+\end{center}
+
 
 \end{document}
