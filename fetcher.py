@@ -5,7 +5,7 @@ import re
 
 def getSiteConnections(url: str) -> list[str]:
     headers = {
-        "User-Agent": "Scraper/1.0 (contact: askevandsoaremark@gmail.com)"
+        "User-Agent": "Scraper/1.0 (contact: qghk5jx36@mozmail.com)"
     }
 
     try:
